@@ -19,6 +19,9 @@
         android:layout_height="wrap_content" />
     <TextView android:id="@+id/empty_quests" style="@style/BodyText" android:layout_width="match_parent"
         android:layout_height="wrap_content" />
+    <Button android:id="@+id/clear_quest_filters" style="@style/ActionButton"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="@string/clear_quest_filters" android:visibility="gone" />
     <androidx.recyclerview.widget.RecyclerView android:id="@+id/quest_list"
         android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
 </LinearLayout>

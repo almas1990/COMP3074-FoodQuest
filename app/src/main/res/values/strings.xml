@@ -16,4 +16,14 @@
     <string name="quest_progress">%1$d pts | %2$s | %3$s | %4$d/5</string>
     <string name="completed">Completed</string>
     <string name="available">Available</string>
+    <string name="quest_loading">Loading quests…</string>
+    <string name="quest_unavailable">Quest is no longer available.</string>
+    <string name="save_quest">Save quest</string>
+    <string name="required_field">Required</string>
+    <string name="quest_points_error">Enter 1 to 10000</string>
+    <string name="clear_quest_filters">Clear search and tag filter</string>
+    <plurals name="quest_results">
+        <item quantity="one">%1$d quest</item>
+        <item quantity="other">%1$d quests</item>
+    </plurals>
 </resources>

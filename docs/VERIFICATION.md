@@ -1,5 +1,48 @@
 # Verification
 
+## December 2, 2026 final quest-workflow checks
+
+Juela's team-validation changes were brought in from merged commit `d30774c`.
+The final quest changes add corrected-field feedback, trimming and first-error
+focus/scrolling, saved draft fields and difficulty, search/tag restoration, a
+clear-filter action for empty results, and singular/plural quest counts.
+
+An isolated copy used application ID `com.comp3074.foodquest.finalcheck`, JDK 21,
+Gradle 8.9 and the Pixel_4 emulator on Android 12 / API 32. It did not copy the
+Maps API key or overwrite the existing demonstration application/database.
+
+- `assembleDebug` and `assembleDebugAndroidTest` passed.
+- Four unit tests passed.
+- Lint passed with zero errors and 15 non-blocking warnings.
+- The complete Android suite ran 17 tests: 16 passed, one map-rendering test was
+  skipped because the isolated project had no Maps key. Juela's member tests,
+  repository/migration tests, outgoing-intent tests and existing quest workflow
+  passed alongside the four new final-workflow tests.
+
+The new tests verify:
+
+1. Required-field and points errors clear after correction; every quest draft
+   field and selected difficulty survive activity recreation.
+2. Editing a completed/rated quest trims the saved text and preserves completion,
+   rating and points, including after database reopening.
+3. Cancelled deletion retains the record and points. Confirmed deletion removes
+   the quest, updates search/tag data and achievement points, and remains deleted
+   after reopening. The clear-search action recovers the list from empty results.
+4. Search text and a selected custom tag survive activity recreation and the
+   ViewModel's asynchronous database reload.
+
+The first Android run had three window-focus failures while an Android System UI
+not-responding dialog covered the application. The dialog was confirmed visually
+and dismissed. The full uninterrupted rerun produced the results above. Tests
+created only temporary records and removed their own records in cleanup.
+
+Arcadio's map-reliability changes are still pending. This run does not establish
+real map rendering, physical GPS accuracy or successful external application
+workflows. After his changes are integrated, repeat the configured-map and device
+checks, record a new final demonstration, and submit the repository/video links.
+
+The older entries below are historical milestone results.
+
 ## Student ID correction
 
 Almas Sultana's registered ID was corrected to `101568934` in the README, About

@@ -1,6 +1,6 @@
 # Food Quest
 
-COMP3074 functional prototype for Team P23. A standalone Android game for
+COMP3074 project for Team P23. A standalone Android game for
 discovering food places through quests, ratings and points.
 
 ## Team
@@ -43,6 +43,8 @@ run off the UI thread. There is no backend or multi-device synchronization.
 - Open an embedded or full-screen Google map after key configuration.
 - Open Google Maps directions and email/SMS/dialer applications.
 - Splash logo and About screen with registered team names and IDs.
+- Retain quest drafts and difficulty across activity recreation, with field-level
+  validation and recovery from empty search results.
 
 Contact actions use installed applications. They do not send messages or place
 calls automatically. Embedded/full-screen maps and the permission-enabled location
@@ -65,7 +67,16 @@ and the features that still need device testing.
 
 ## Submission
 
-Submit the repository link and a short progress video, as required by the course.
+The final submission requires the repository link and a new video demonstrating
+the integrated application's full functionality. The earlier functional-prototype
+video does not demonstrate the final quest and member improvements.
+
+Juela's member-validation changes are merged. The final quest-workflow work adds
+draft restoration, corrected-field feedback, a clear-search action, and regression
+coverage for editing completed quests and cancelling/confirming deletion.
+Arcadio's map-reliability changes are still pending. After they are integrated,
+repeat the map and device checks before recording the final video.
+
 See [functional prototype notes](docs/FUNCTIONAL_PROTOTYPE.md) for the architecture,
 requirements, setup, remaining limitations and manual verification steps.
 

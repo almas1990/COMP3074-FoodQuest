@@ -9,6 +9,7 @@ local.properties
 *.aab
 *.keystore
 tmp/
+output/
 tools/
 *.docx
 
