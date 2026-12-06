@@ -4,18 +4,21 @@ import android.app.AlertDialog
 import android.os.Bundle
 import android.view.View
 import android.widget.Button
+import android.widget.TextView
 import androidx.core.os.bundleOf
 import com.comp3074.foodquest.R
 
 class QuestDetailFragment : ScreenFragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         val id = requireArguments().getLong("questId")
+        var unavailable: TextView? = null
         model.quests.observe(viewLifecycleOwner) { quests ->
             body.removeAllViews()
+            unavailable = null
             back(body)
             val quest = quests.find { it.id == id }
             if (quest == null) {
-                label(body, if (model.busy.value == true) "Loading quest..." else "Quest is no longer available.")
+                unavailable = label(body, if (model.busy.value == true) "Loading quest..." else "Quest is no longer available.")
                 return@observe
             }
             heading(body, quest.name)
@@ -46,6 +49,7 @@ class QuestDetailFragment : ScreenFragment() {
         }
         model.busy.observe(viewLifecycleOwner) { busy ->
             val quest = model.quests.value.orEmpty().find { it.id == id }
+            if (quest == null) unavailable?.text = if (busy) "Loading quest..." else "Quest is no longer available."
             view.findViewById<Button>(R.id.complete_quest)?.isEnabled = !busy && quest?.completed == false
         }
     }

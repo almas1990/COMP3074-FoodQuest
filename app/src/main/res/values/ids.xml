@@ -16,4 +16,6 @@
     <item name="map_container" type="id" />
     <item name="full_map_container" type="id" />
     <item name="full_map_status" type="id" />
+    <item name="location_latitude" type="id" />
+    <item name="location_longitude" type="id" />
 </resources>

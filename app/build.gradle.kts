@@ -24,8 +24,8 @@ android {
         applicationId = "com.comp3074.foodquest"
         minSdk = 26
         targetSdk = 35
-        versionCode = 2
-        versionName = "0.2-functional-prototype"
+        versionCode = 3
+        versionName = "1.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         manifestPlaceholders["MAPS_API_KEY"] = mapsKey
         buildConfigField("boolean", "MAPS_CONFIGURED", mapsKey.isNotBlank().toString())

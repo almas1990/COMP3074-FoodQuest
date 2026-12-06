@@ -91,7 +91,15 @@ class FullScreenMapFragment : DialogFragment() {
                         AddressResult.Unavailable -> status.text = "Address lookup is unavailable. Check your connection, then retry."
                     }
                 })
-            lookupController?.search(address)
+            val arguments = requireArguments()
+            if (arguments.containsKey("latitude") && arguments.containsKey("longitude")) {
+                val point = LatLng(arguments.getDouble("latitude"), arguments.getDouble("longitude"))
+                map.clear()
+                map.addMarker(MarkerOptions().position(point).title(place))
+                map.moveCamera(CameraUpdateFactory.newLatLngZoom(point, 16f))
+                status.text = address + "\nSaved map pin"
+                retry.visibility = View.GONE
+            } else lookupController?.search(address)
         }
     }
 
@@ -106,8 +114,12 @@ class FullScreenMapFragment : DialogFragment() {
     }
 
     companion object {
-        fun newInstance(place: String, address: String) = FullScreenMapFragment().apply {
+        fun newInstance(place: String, address: String, latitude: Double? = null, longitude: Double? = null) = FullScreenMapFragment().apply {
             arguments = bundleOf("place" to place, "address" to address)
+            if (latitude != null && longitude != null) {
+                requireArguments().putDouble("latitude", latitude)
+                requireArguments().putDouble("longitude", longitude)
+            }
         }
     }
 }

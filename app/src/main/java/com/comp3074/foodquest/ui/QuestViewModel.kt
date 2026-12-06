@@ -43,6 +43,9 @@ class QuestViewModel(application: Application) : AndroidViewModel(application) {
 
     fun rate(id: Long, rating: Int) = update({ repository.rate(id, rating) })
 
+    fun saveLocation(id: Long, latitude: Double, longitude: Double, onSaved: () -> Unit) =
+        update({ repository.setLocation(id, latitude, longitude) }, { onSaved() })
+
     fun saveMember(member: TeamMember, onSaved: () -> Unit) =
         update({ repository.saveMember(member) }, { onSaved() })
 

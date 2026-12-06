@@ -8,12 +8,18 @@ import androidx.room.TypeConverters
 import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
 
-@Database(entities = [Quest::class, TeamMember::class], version = 2, exportSchema = true)
+@Database(entities = [Quest::class, TeamMember::class], version = 3, exportSchema = true)
 @TypeConverters(TagConverters::class)
 abstract class FoodQuestDatabase : RoomDatabase() {
     abstract fun questDao(): QuestDao
 
     companion object {
+        private val addQuestLocation = object : Migration(2, 3) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE quests ADD COLUMN latitude REAL")
+                db.execSQL("ALTER TABLE quests ADD COLUMN longitude REAL")
+            }
+        }
         private val correctStudentId = object : Migration(1, 2) {
             override fun migrate(db: SupportSQLiteDatabase) {
                 db.execSQL("UPDATE members SET studentId = ? WHERE name = ? AND studentId = ?",
@@ -23,7 +29,7 @@ abstract class FoodQuestDatabase : RoomDatabase() {
 
         fun open(context: Context, name: String = "foodquest.db"): FoodQuestDatabase =
             Room.databaseBuilder(context.applicationContext, FoodQuestDatabase::class.java, name)
-                .addMigrations(correctStudentId)
+                .addMigrations(correctStudentId, addQuestLocation)
                 .addCallback(object : Callback() {
                     override fun onCreate(db: SupportSQLiteDatabase) {
                         listOf(

@@ -19,9 +19,13 @@ object ExternalActions {
 
     fun sms(context: Context, phone: String) = launch(context, Intent(Intent.ACTION_SENDTO, Uri.parse("smsto:" + Uri.encode(phone))))
     fun phone(context: Context, phone: String) = launch(context, Intent(Intent.ACTION_DIAL, Uri.parse("tel:" + Uri.encode(phone))))
-    fun directions(context: Context, address: String) = launch(context, Intent(Intent.ACTION_VIEW,
-        Uri.parse("https://www.google.com/maps/dir/").buildUpon().appendQueryParameter("api", "1")
-            .appendQueryParameter("destination", address).build()))
+    fun directions(context: Context, address: String, latitude: Double? = null, longitude: Double? = null) {
+        val destination = if (latitude != null && longitude != null && latitude.isFinite() && longitude.isFinite()
+            && latitude in -90.0..90.0 && longitude in -180.0..180.0) "$latitude,$longitude" else address
+        launch(context, Intent(Intent.ACTION_VIEW,
+            Uri.parse("https://www.google.com/maps/dir/").buildUpon().appendQueryParameter("api", "1")
+                .appendQueryParameter("destination", destination).build()))
+    }
 
     fun launch(context: Context, intent: Intent) {
         try { context.startActivity(intent) }

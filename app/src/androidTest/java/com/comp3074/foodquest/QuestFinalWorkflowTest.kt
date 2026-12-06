@@ -85,7 +85,7 @@ class QuestFinalWorkflowTest {
         onView(withText("Edit quest")).perform(scrollTo(), click())
         enter(R.id.quest_name, " ${original.name} edited ")
         enter(R.id.quest_place, " New cafe ")
-        enter(R.id.quest_address, " 200 King Street East, Toronto, ON ")
+        enter(R.id.quest_address, " ${original.address} ")
         enter(R.id.quest_task, " Updated challenge ")
         scenario.recreate()
         observe(scenario, idle)
@@ -99,9 +99,18 @@ class QuestFinalWorkflowTest {
         assertEquals(original.rating, saved.rating)
         assertTrue(saved.completed)
         assertEquals(original.points, saved.points)
+        assertEquals(original.latitude, saved.latitude)
+        assertEquals(original.longitude, saved.longitude)
         QuestRepository(FoodQuestDatabase.open(context)).useRepository { reopened ->
             assertEquals(saved, reopened.quests().single { it.id == original.id })
         }
+        onView(withText("Edit quest")).perform(scrollTo(), click())
+        enter(R.id.quest_address, "200 King Street East, Toronto, ON")
+        onView(withText("Save quest")).perform(scrollTo(), click())
+        onView(withId(R.id.complete_quest)).perform(scrollTo()).check(matches(not(isEnabled())))
+        val moved = repository.quests().single { it.id == original.id }
+        assertNull(moved.latitude)
+        assertNull(moved.longitude)
     }
 
     @Test fun cancelledDeletionKeepsQuestAndConfirmedDeletionUpdatesSearchAndPoints() = withSavedQuest { scenario, _, original, repository ->
@@ -143,7 +152,8 @@ class QuestFinalWorkflowTest {
         val repository = QuestRepository(FoodQuestDatabase.open(context))
         val token = System.nanoTime().toString()
         val id = repository.save(Quest(name = "Final workflow $token", place = "Temporary test cafe", address = "Toronto",
-            task = "Test editing", tags = listOf("Unique-$token"), points = 75, rating = 4, completed = true))
+            task = "Test editing", tags = listOf("Unique-$token"), points = 75, rating = 4, completed = true,
+            latitude = 43.6517, longitude = -79.3705))
         val original = repository.quests().single { it.id == id }
         var scenario: ActivityScenario<MainActivity>? = null
         val idle = DatabaseIdle()

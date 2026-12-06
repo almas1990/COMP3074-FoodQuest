@@ -10,6 +10,13 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class ExternalActionsTest {
+    @Test fun savedCoordinatesAreUsedForDirectionsAndInvalidCoordinatesFallBackToAddress() {
+        val context = CapturingContext(InstrumentationRegistry.getInstrumentation().targetContext)
+        ExternalActions.directions(context, "Toronto", 43.6517, -79.3705)
+        assertEquals("43.6517,-79.3705", context.intent.data?.getQueryParameter("destination"))
+        ExternalActions.directions(context, "Toronto", Double.NaN, 0.0)
+        assertEquals("Toronto", context.intent.data?.getQueryParameter("destination"))
+    }
     private class CapturingContext(context: Context) : ContextWrapper(context) {
         lateinit var intent: Intent
         override fun startActivity(intent: Intent) {

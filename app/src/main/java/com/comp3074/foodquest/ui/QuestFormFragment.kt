@@ -82,7 +82,9 @@ class QuestFormFragment : ScreenFragment() {
                 }
                 model.save(Quest(questId, name.text.toString().trim(), place.text.toString().trim(), address.text.toString().trim(),
                     task.text.toString().trim(), QuestRules.tags(tags.text.toString()), value!!,
-                    current?.rating ?: 0, current?.completed ?: false, difficulty.selectedItem.toString())) {
+                    current?.rating ?: 0, current?.completed ?: false, difficulty.selectedItem.toString(),
+                    current?.takeIf { it.address == address.text.toString().trim() }?.latitude,
+                    current?.takeIf { it.address == address.text.toString().trim() }?.longitude)) {
                     if (isAdded) parentFragmentManager.popBackStack()
                 }
             }

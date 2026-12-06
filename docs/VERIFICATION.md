@@ -1,5 +1,51 @@
 # Verification
 
+## December 6, 2026 integrated final implementation
+
+Arcadio's map-reliability commit `125693d` is integrated on top of the quest
+changes and Juela's merged member work. Existing authors and commits are retained.
+The final candidate is version 1.0 (version code 3), built using JDK 21,
+Gradle 8.9 and Android Gradle Plugin 8.7.3.
+
+- `assembleDebug`, `assembleDebugAndroidTest` and all seven JVM unit tests passed.
+- Lint completed with zero errors and 31 non-blocking warnings.
+- The complete configured-key Android suite passed: **22 passed, zero failed,
+  zero skipped**, in 83 seconds on Pixel_4, Android 12 / API 32.
+- APKs were installed using `adb install -r`, followed by direct AndroidJUnitRunner
+  instrumentation. The app was not uninstalled or cleared. This emulator had no
+  existing FoodQuest database at the beginning of the integration checks.
+
+The suite covers quest creation, editing, deletion/cancellation, rating,
+completion/points, draft/search restoration, member validation/persistence,
+missing-record loading states, outgoing intents, coordinate validation and
+database upgrades from versions 1 and 2 to version 3. Migration tests retain
+quests, progress and member contacts in dedicated test databases.
+
+The map workflow saves a manually confirmed Toronto pin, loads embedded and
+full-screen tiles, recreates the activity and checks the restored map, then
+enables the location layer after permission is granted. Saved snapshots were
+visually inspected: road/building tiles rendered, and the restored/full-screen
+maps show the quest marker. Location is simulated; physical GPS accuracy is not
+established by this check.
+
+Android's native geocoder returned service-unavailable on this emulator even
+though Maps SDK tiles rendered. Automatic address resolution is therefore not
+claimed as verified. The final implementation provides Set quest location and
+map long-press confirmation, persists optional coordinates and reuses them for
+maps/directions. Editing the address clears an outdated pin.
+
+Earlier runs were interrupted by Pixel Launcher and System UI not-responding
+dialogs. One complete run had 16 passes and six window-focus failures while the
+System UI dialog covered FoodQuest. After the observed dialog was closed, the
+complete uninterrupted rerun produced the 22-pass result above.
+
+Contact/directions tests inspect intents; no real email/SMS was sent and no call
+was placed. External application/account setup and a physical-device check remain
+team tasks. API 26 and API 35 devices have not been exercised. The final video,
+individual presentation preparation and D2L submission remain outstanding.
+
+The entries below describe earlier milestone builds and their limitations.
+
 ## December 2, 2026 final quest-workflow checks
 
 Juela's team-validation changes were brought in from merged commit `d30774c`.

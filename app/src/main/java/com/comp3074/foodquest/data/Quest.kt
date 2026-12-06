@@ -14,7 +14,9 @@ data class Quest(
     val points: Int,
     val rating: Int = 0,
     val completed: Boolean = false,
-    val difficulty: String = "Easy"
+    val difficulty: String = "Easy",
+    val latitude: Double? = null,
+    val longitude: Double? = null
 )
 
 @Entity(tableName = "members")

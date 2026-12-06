@@ -2,6 +2,7 @@
 
 COMP3074 project for Team P23. A standalone Android game for
 discovering food places through quests, ratings and points.
+Version 1.0 integrates the quest, member-validation and map-reliability work.
 
 ## Team
 
@@ -41,6 +42,10 @@ run off the UI thread. There is no backend or multi-device synchronization.
 - Rate quests, mark them complete, and track points and badges.
 - Persist quests, ratings, completion and team contact details across restarts.
 - Open an embedded or full-screen Google map after key configuration.
+- Retry failed address lookups and keep quest maps usable when location access
+  is denied. Map containers are retained correctly during screen restoration.
+- Save a quest pin manually when address lookup is unavailable; reuse the pin
+  in embedded/full-screen maps and directions. Changing the address clears it.
 - Open Google Maps directions and email/SMS/dialer applications.
 - Splash logo and About screen with registered team names and IDs.
 - Retain quest drafts and difficulty across activity recreation, with field-level
@@ -54,12 +59,19 @@ accuracy and external application workflows still need physical-device checks.
 ## Checks
 
 ```powershell
-./gradlew.bat assembleDebug testDebugUnitTest lintDebug
-./gradlew.bat connectedDebugAndroidTest
+./gradlew.bat assembleDebug testDebugUnitTest lintDebug assembleDebugAndroidTest
 ```
 
-The instrumentation suite uses a separate database for repository tests. Its UI
-test adds a temporary quest to the application database and removes it on success.
+On a booted test emulator, install the APKs with `adb install -r` and run
+`adb shell am instrument -w -r com.comp3074.foodquest.test/androidx.test.runner.AndroidJUnitRunner`.
+The APKs are in `app/build/outputs/apk/debug/` and
+`app/build/outputs/apk/androidTest/debug/`. The `-r` update preserves application
+data. Use a dedicated test device and back up any important demo records.
+`connectedDebugAndroidTest` is also available on a disposable emulator; Gradle's
+device-test installer can uninstall the application after the run.
+
+The instrumentation suite uses separate databases for repository tests. UI
+tests create temporary quests and remove their own records during cleanup.
 The map test requires a configured key and network access; it is skipped when no
 key is configured. It adds and removes its own temporary quest.
 See [recorded verification results](docs/VERIFICATION.md) for the checks performed
@@ -71,11 +83,12 @@ The final submission requires the repository link and a new video demonstrating
 the integrated application's full functionality. The earlier functional-prototype
 video does not demonstrate the final quest and member improvements.
 
-Juela's member-validation changes are merged. The final quest-workflow work adds
-draft restoration, corrected-field feedback, a clear-search action, and regression
-coverage for editing completed quests and cancelling/confirming deletion.
-Arcadio's map-reliability changes are still pending. After they are integrated,
-repeat the map and device checks before recording the final video.
+All three implementation streams are integrated: quest validation and progress,
+team-member validation and draft restoration, and map lookup recovery and
+location-permission feedback. See [final implementation and submission checks](docs/FINAL_IMPLEMENTATION.md)
+for the requirement mapping, current verification and remaining recording/device
+steps. Read the latest dated entry in [verification](docs/VERIFICATION.md) before
+describing a check as completed.
 
 See [functional prototype notes](docs/FUNCTIONAL_PROTOTYPE.md) for the architecture,
 requirements, setup, remaining limitations and manual verification steps.

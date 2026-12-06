@@ -25,6 +25,9 @@ interface QuestDao {
     @Query("UPDATE quests SET rating = :rating WHERE id = :id")
     fun rate(id: Long, rating: Int)
 
+    @Query("UPDATE quests SET latitude = :latitude, longitude = :longitude WHERE id = :id")
+    fun setLocation(id: Long, latitude: Double, longitude: Double): Int
+
     @Query("SELECT * FROM members ORDER BY id ASC")
     fun members(): List<TeamMember>
 
